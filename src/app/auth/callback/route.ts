@@ -5,10 +5,16 @@ import { cookies } from "next/headers";
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const next = searchParams.get("next") ?? "/admin";
+  const next = searchParams.get("next") === "/admin/reset-password"
+    ? "/admin/reset-password"
+    : "/admin";
   const cookieStore = await cookies();
 
-  if (code) {
+  if (!code) {
+    return NextResponse.redirect(new URL("/admin/login?recovery=failed", origin));
+  }
+
+  try {
     const supabase = createServerClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -22,7 +28,12 @@ export async function GET(request: Request) {
         },
       },
     );
-    await supabase.auth.exchangeCodeForSession(code);
+    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    if (error) {
+      return NextResponse.redirect(new URL("/admin/login?recovery=failed", origin));
+    }
+  } catch {
+    return NextResponse.redirect(new URL("/admin/login?recovery=failed", origin));
   }
 
   return NextResponse.redirect(new URL(next, origin));

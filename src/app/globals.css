@@ -127,6 +127,10 @@ footer{width:min(1180px,calc(100% - 40px));height:80px;margin:auto;display:flex;
 .donation-pagination{display:flex;align-items:center;justify-content:space-between;padding-top:16px;color:var(--muted);font-size:11px}
 .donation-pagination>div{display:flex;gap:12px}
 .donation-pagination a{color:var(--cyan)}
+.login-card-form{display:flex;flex-direction:column;gap:16px}
+.login-card .login-secondary{height:auto;padding:0;border:0;background:transparent;color:var(--cyan);font-size:12px;font-weight:700;text-align:left;cursor:pointer}
+.login-help{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.login-primary-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;background:var(--green);color:#052014;font-weight:900}
 @media(max-width:1050px){.donation-filters{grid-template-columns:repeat(3,1fr)}.donation-admin-stats{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){.donation-panel,.donation-chart-grid{grid-template-columns:1fr}.donation-impact{grid-template-columns:1fr 1fr}.donation-admin-stats{grid-template-columns:repeat(2,1fr)}.donation-filters{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:480px){.donation-section{padding-block:45px}.donation-impact{grid-template-columns:1fr}.donation-amounts{grid-template-columns:repeat(2,1fr)}.donation-fields{grid-template-columns:1fr}.donation-table-header,.admin-donation-shortcut{align-items:flex-start;flex-direction:column}.donation-filters{grid-template-columns:1fr 1fr}.donation-filters label:first-child{grid-column:1/-1}.donation-admin-stats strong{font-size:20px}}
